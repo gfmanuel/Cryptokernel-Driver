@@ -2,8 +2,6 @@
 
 **CryptoDriver** is a Linux Loadable Kernel Module (LKM) written in C that registers four logical character devices (`/dev/CryptoDriver0` – `/dev/CryptoDriver3`) to perform basic cryptographic operations and filesystem inspection directly in kernel space.
 
-Developed as a low-level systems project for the *Hardware Programming* course at the University of Jaén (UJA).
-
 ---
 
 ## Features
@@ -81,7 +79,7 @@ make clean
 
 ## Academic Context & Known Limitations
 
-This module was built for educational purposes to practice Linux character devices (`cdev`, `file_operations`), user/kernel memory transfers, and the Kernel Crypto API. It is **not** intended for production use; known security and robustness improvements include:
+Developed as a low-level systems project for the *Hardware Programming* course at the University of Jaén (UJA) — graded with Honors (*Matrícula de Honor*). This module was built for educational purposes to practice Linux character devices (`cdev`, `file_operations`), user/kernel memory transfers, and the Kernel Crypto API. It is **not** intended for production use; known security and robustness improvements include:
 - **Buffer bounds validation:** `minor == 0` calls `copy_to_user(..., XOR_MAX_SIZE)` without validating whether the caller's `count` is smaller than `XOR_MAX_SIZE`.
 - **Concurrency control:** Shared global buffers (`xor_buffer`, `xor_key`, `hash_result`) lack `mutex` locking against concurrent reads/writes.
 - **Key logging & cipher strength:** Logging key bytes to `dmesg` is strictly for debugging, and static-key XOR is non-cryptographic (demonstration only).
